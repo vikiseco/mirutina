@@ -10,3 +10,5 @@ App web para registrar la rutina del gimnasio. Se instala en el iPhone desde Saf
 - `sw.js`: modo sin conexión. Al publicar cambios, subí el número de `CACHE`.
 
 Para probar en la compu: `python3 -m http.server` y abrir http://localhost:8000.
+
+Fotos de los ejercicios: [free-exercise-db](https://github.com/yuhonas/free-exercise-db), de dominio público (Unlicense).

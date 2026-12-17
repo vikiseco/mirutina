@@ -439,17 +439,21 @@ function exerciseSheet(id) {
   const video = e.video || `https://www.youtube.com/results?search_query=${encodeURIComponent(e.name + ' técnica shorts')}`;
   openSheet(`
     <h2>${esc(e.name)}</h2>
+    <div class="photos">
+      <figure><img src="img/${e.id}-0.jpg" alt="Posición inicial" onerror="this.closest('.photos').remove()"><figcaption>Inicio</figcaption></figure>
+      <figure><img src="img/${e.id}-1.jpg" alt="Posición final" onerror="this.closest('.photos').remove()"><figcaption>Final</figcaption></figure>
+    </div>
     <div class="tags">
       <span class="tag strong">${esc(e.muscle)}</span>
       ${e.secondary.map(m => `<span class="tag">${esc(m)}</span>`).join('')}
     </div>
+    <a class="btn primary" href="${esc(video)}" target="_blank" rel="noopener">${e.video ? '▶ Ver video' : '▶ Buscar video en YouTube'}</a>
     <p class="muted">${esc(e.equipment)}${e.unilateral ? ' · unilateral, las reps se anotan por lado' : ''}${e.logType === 'bodyweight' ? ' · se anota el lastre (0 si no usás)' : ''}${e.equipment === 'Mancuernas' ? ' · el peso es el de una mancuerna' : ''}</p>
     <p>${esc(e.description)}</p>
     <h3>Técnica</h3>
     <ul class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
     <h3>Errores frecuentes</h3>
     <ul class="cues bad">${e.mistakes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-    <a class="btn" href="${esc(video)}" target="_blank" rel="noopener">${e.video ? '▶ Ver video' : '▶ Buscar video en YouTube'}</a>
     <h3>La última vez</h3>
     <p>${last ? `${fmtDate(last.date)}: ${fmtSets(e, last.sets)}` : '<span class="muted">Todavía no lo registraste.</span>'}</p>
     ${recs.length ? `<h3>Récords</h3>${recordsTable(e, recs)}` : ''}
