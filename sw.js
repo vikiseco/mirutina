@@ -1,6 +1,6 @@
 // Funciona sin conexión: sirve lo guardado y actualiza en segundo plano.
 // Los cambios llegan la próxima vez que se abre la app.
-const CACHE = 'mi-rutina-v3';
+const CACHE = 'mi-rutina-v4';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'db.js', 'logic.js', 'seed.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
